@@ -17,9 +17,13 @@ Route::get('/wishlist', [WebsiteController::class, 'wishlist'])->name('wishlist'
 Route::get('/about', [WebsiteController::class, 'about'])->name('about');
 Route::get('/contact', [WebsiteController::class, 'contact'])->name('contact');
 Route::get('/checkout', [WebsiteController::class, 'checkout'])->name('checkout');
+Route::get('/confirmOrder', [WebsiteController::class, 'confirmOrder'])->name('confirmOrder');
 Route::get('/my-account', [WebsiteController::class, 'myAccount'])->name('my-account');
-Route::get('/product-details/{id}', [WebsiteController::class, 'productDetails'])->name('product-details');
+Route::get('/product-details/{slug}', [WebsiteController::class, 'productDetails'])->name('product-details');
 Route::get('/product-list', [WebsiteController::class, 'productList'])->name('product-list');
+Route::get('/addCart', [WebsiteController::class, 'addCart'])->name('addCart');
+
+Route::get('/faq', [WebsiteController::class, 'FaQ'])->name('FaQ');
 
 // Admin Authentication Routes (Public)
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -37,10 +41,10 @@ Route::prefix('admin')->name('admin.')->middleware('admin.auth')->group(function
     Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
     Route::post('/products', [ProductController::class, 'store'])->name('products.store');
     Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
-    Route::get('/products/{product}/edit', [ProductController::class, 'edit'])->name('products.edit');
+    Route::get('/products-edit', [ProductController::class, 'editProduct'])->name('products.edit');
     Route::put('/products/{product}', [ProductController::class, 'update'])->name('products.update');
     Route::patch('/products/{product}', [ProductController::class, 'update'])->name('products.update');
-    Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
+    Route::get('/products-delete', [ProductController::class, 'deleteProduct'])->name('products.destroy');
 
     // Additional product routes
     Route::post('/products/{product}/toggle-thumbnail', [ProductController::class, 'toggleThumbnailStatus'])->name('products.toggle-thumbnail');
@@ -50,6 +54,7 @@ Route::prefix('admin')->name('admin.')->middleware('admin.auth')->group(function
     // Brands
     Route::get('/brands', [AdminHomeController::class, 'brands'])->name('brands');
     Route::get('/brands/create', [AdminHomeController::class, 'addBrand'])->name('brands.create');
+    Route::post('/brands/store', [AdminHomeController::class, 'storeBrand'])->name('brands.storeBrand');
 
     // Categories
     Route::get('/categories', [AdminHomeController::class, 'categories'])->name('categories');

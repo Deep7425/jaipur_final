@@ -18,11 +18,14 @@ class WebsiteController extends Controller
     }
 
     public function index(Request $request){
-        return view('index');
+        $highSale = Product::where('high_sale',1)->where('status' , 1)->get();
+        $featured = Product::where('status' , 1)->where('featured' , 1)->limit(6)->orderBy('id' , "DESC")->get();
+        return view('index' , compact('highSale' , 'featured'));
     }
 
     public function shop(Request $request){
-        $data = Product::where('thumbnail_status', 'show')->get();
+        $pages = 9;
+        $data = Product::where('thumbnail_status', 'show')->paginate($pages);
         return view('shop', compact('data'));
     }
 
@@ -51,8 +54,8 @@ class WebsiteController extends Controller
     }
 
     public function productDetails(Request $request){
-        $id = base64_decode($request->id);
-        $data = Product::with('category')->where('is_active', '1')->where('id', $id)->first();
+        $slug = $request->slug;
+        $data = Product::with('category')->where('is_active', '1')->where('slug', $slug)->first();
         $relatedProducts = Product::with('category')->where('is_active', '1')->get();
         return view('details', compact('data' , 'relatedProducts'));
     }
@@ -60,4 +63,20 @@ class WebsiteController extends Controller
     public function productList(Request $request){
         return view('product-list');
     }
+
+    public function FaQ(Request $request){
+      return view('faq');
+    }
+
+    public function confirmOrder(Request  $request){
+
+        return view('order-confirmation');
+    }
+
+    public function addCart(Request $request){
+
+     dd("D");
+
+    }
+
 }

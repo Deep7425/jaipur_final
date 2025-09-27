@@ -5,7 +5,8 @@
 @section('description', 'Review your selected items and proceed to checkout for your Jaipur Jazbaa purchase.')
 
 @section('content')
-<section class="shop-checkout container">
+<section class="shop-checkout container" style="margin-top: 9rem !important;">
+
   <h2 class="page-title">Cart</h2>
   <div class="checkout-steps">
     <a href="{{url('/cart')}}" class="checkout-steps__item active">

@@ -26,7 +26,7 @@
           <a href="https://m.facebook.com/JaipurJazbaa/" class="text-dark" target="__blank" title="Instagram">
             <i class="fa fa-instagram" style="font-size: 1.5rem;"></i>
           </a>
-      
+
         </div>
       </div>
 
@@ -34,11 +34,11 @@
       <div class="col-lg-2 col-md-6 mb-4">
         <h5 class="mb-3 font-weight-600">Shop</h5>
         <ul class="list-unstyled">
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">New Arrivals</a></li>
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Kurta Sets</a></li>
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Kaftans</a></li>
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Occasion Wear</a></li>
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Ready to Ship</a></li>
+          <li class="mb-2"><a href="{{route('shop')}}" class="text-dark text-decoration-none">New Arrivals</a></li>
+          <li class="mb-2"><a href="{{route('shop')}}" class="text-dark text-decoration-none">Kurta Sets</a></li>
+          <li class="mb-2"><a href="{{route('shop')}}" class="text-dark text-decoration-none">Kaftans</a></li>
+          {{-- <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Occasion Wear</a></li> --}}
+          <li class="mb-2"><a href="{{route('shop')}}" class="text-dark text-decoration-none">Ready to Ship</a></li>
         </ul>
       </div>
 
@@ -48,26 +48,26 @@
         <ul class="list-unstyled">
           <li class="mb-2"><a href="{{url('/contact')}}" class="text-dark text-decoration-none">Contact Us</a></li>
           <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Shipping & Delivery</a></li>
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Returns/Exchange</a></li>
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Size Guide</a></li>
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">FAQs</a></li>
+          {{-- <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Returns/Exchange</a></li> --}}
+          {{-- <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Size Guide</a></li> --}}
+          <li class="mb-2"><a href="{{route('FaQ')}}" class="text-dark text-decoration-none">FAQs</a></li>
         </ul>
       </div>
 
       <!-- Brand Section -->
       <div class="col-lg-2 col-md-6 mb-4">
-        <h5 class="mb-3 font-weight-600">Brand</h5>
+        <h5 class="mb-3 font-weight-600">Our Story</h5>
         <ul class="list-unstyled">
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">About Us</a></li>
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Our Story</a></li>
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Careers</a></li>
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Press</a></li>
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Testimonials</a></li>
+          <li class="mb-2"><a href="{{route('about')}}  " class="text-dark text-decoration-none">About Us</a></li>
+
+          {{-- <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Careers</a></li> --}}
+          {{-- <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Press</a></li> --}}
+          {{-- <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Testimonials</a></li> --}}
         </ul>
       </div>
 
       <!-- Collections Section -->
-      <div class="col-lg-2 col-md-6 mb-4">
+      {{-- <div class="col-lg-2 col-md-6 mb-4">
         <h5 class="mb-3 font-weight-600">Collections</h5>
         <ul class="list-unstyled">
           <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Indra</a></li>
@@ -76,7 +76,7 @@
           <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Silk Velvets</a></li>
           <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Gift Cards</a></li>
         </ul>
-      </div>
+      </div> --}}
     </div>
 
     <!-- Footer Bottom -->

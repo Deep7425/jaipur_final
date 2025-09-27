@@ -111,11 +111,23 @@
                 <use href="#icon_star" />
               </svg>
             </div>
-            <span class="reviews-note text-lowercase text-secondary ms-1">8k+ reviews</span>
+            {{-- <span class="reviews-note text-lowercase text-secondary ms-1">1k+ reviews</span> --}}
           </div>
-          <div class="product-single__price">
-            <span class="current-price">₹ {{$data->price}}</span>
-          </div>
+        <div class="product-single__price">
+            @if(!empty($data->sale_price) && $data->sale_price < $data->regular_price)
+                <span class="regular-price line-through text-gray-500 mr-2">
+                 <del>   ₹ {{ number_format($data->regular_price) }} </del>
+                </span>
+                <span class="current-price text-red-600 font-bold">
+                    ₹ {{ number_format($data->sale_price) }}
+                </span>
+            @else
+                <span class="current-price font-bold">
+                    ₹ {{ number_format($data->regular_price) }}
+                </span>
+            @endif
+        </div>
+
           <div class="product-single__short-desc">
             <p>{{$data->description}}</p>
           </div>
@@ -445,7 +457,7 @@
                 <p class="pc__category">Dresses</p>
                 <h6 class="pc__title"><a href="details.html">{{$product->name}}</a></h6>
                 <div class="product-card__price d-flex">
-                  <span class="money price">₹ {{$product->price}}</span>
+                  <span class="money price">₹ {{$product->sale_price}}</span>
                 </div>
 
                 <button class="pc__btn-wl position-absolute top-0 end-0 bg-transparent border-0 js-add-wishlist"

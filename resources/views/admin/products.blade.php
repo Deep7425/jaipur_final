@@ -5,6 +5,9 @@
 @section('description', 'Manage products in the Jaipur Jazbaa collection')
 
 @section('content')
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
 <div class="flex items-center flex-wrap justify-between gap20 mb-27">
     <h3>Products</h3>
     <div class="flex items-center gap20">
@@ -96,18 +99,11 @@
                         </td>
                         <td>
                             <div class="action-buttons">
-                                <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-primary">
-                                    <i class="icon-edit"></i>
-                                </a>
-                                <form method="POST" action="{{ route('admin.products.destroy', $product) }}"
-                                      style="display: inline-block;"
-                                      onsubmit="return confirm('Are you sure you want to delete this product?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger">
-                                        <i class="icon-trash"></i>
-                                    </button>
-                                </form>
+                       <a href="{{ route('admin.products.edit', ['id' => base64_encode($product->id)]) }}"><i class="fa-solid fa-pen-to-square" style="font-size: large;"></i>
+                    </a>
+                    <a href="{{ route('admin.products.destroy', ['id' => base64_encode($product->id)]) }}">
+                         <i class="icon-trash"  style="font-size: large;"></i> </a>
+
                             </div>
                         </td>
                     </tr>
@@ -213,5 +209,26 @@ $(document).ready(function() {
         }, 3000);
     }
 });
+
+
+// $(document).on('click', '.editProductBtn', function(e) {
+//     e.preventDefault();
+
+//     let productId = $(this).data('id');
+
+//     $.ajax({
+//         url: "{{route('admin.products.edit')}}",
+//         type: "get",
+//         success: function(response) {
+//             // Load edit-product.blade.php content inside modal
+//             $('#editProductContent').html(response);
+//             $('#editProductModal').modal('show');
+//         },
+//         error: function(xhr) {
+//             alert("Something went wrong while loading product details.");
+//         }
+//     });
+// });
+
 </script>
 @endsection

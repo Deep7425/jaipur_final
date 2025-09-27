@@ -218,7 +218,7 @@
       <nav class="nav-elegant d-none d-md-flex">
         <a href="{{url('/')}}">Home</a>
         <a href="{{url('shop')}}">Shop All</a>
-        <a href="#">Occasion Wear</a>
+        {{-- <a href="#">Collections</a> --}}
         <a href="{{url('/about')}}">About</a>
         <a href="{{url('/contact')}}">Contact</a>
       </nav>
@@ -240,14 +240,14 @@
         </a>
 
         <!-- Wishlist -->
-        <a href="#" title="Wishlist">
+        <a href="{{route('wishlist')}}" title="Wishlist">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
             <use href="#icon_heart" />
           </svg>
         </a>
 
         <!-- Shopping Cart -->
-        <a href="#" class="position-relative" title="Shopping Cart">
+        <a href="cart" class="position-relative" title="Shopping Cart">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
             <use href="#icon_cart" />
           </svg>

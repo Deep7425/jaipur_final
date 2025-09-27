@@ -45,6 +45,34 @@ object-fit: fill;
     height: 500px;
 }
 }
+.price-wishlist-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-price {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.wishlist-icon a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 50%;
+  padding: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.wishlist-icon i {
+  font-size: 20px;
+  color: #e63946; /* red when filled */
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
 
 </style>
 <!-- Hero Section -->
@@ -59,7 +87,7 @@ object-fit: fill;
             Discover our exquisite collection of handcrafted Indian wear,
             where tradition meets contemporary style
           </p>
-          <a href="#" class="btn-elegant">Explore Collection</a>
+          <a href="{{route('shop')}}" class="btn-elegant">Explore</a>
         </div>
       </div>
 
@@ -81,36 +109,26 @@ object-fit: fill;
   <div class="container">
     <h2 class="section-title font-playfair">Our Collections</h2>
     <div class="row">
-      <div class="col-md-4">
+
+       @if($highSale->count() > 0)
+       @foreach($highSale as $data)
+        <div class="col-md-4">
         <div class="collection-card noory">
-          <img src="{{url('images/4/KRS_1853.jpg')}}" alt="Kurta Sets">
+          <img src="{{url('public/assets/images/products/thumbnails/'. $data->thumbnail_image)  }}" alt="Kurta Sets">
           <div class="collection-overlay">
-            <h3 class="collection-title" style="color: var(--white);">Kurta Sets</h3>
+            <h3 class="collection-title" style="color: var(--white);">{{$data->name}}</h3>
             <p>Elegant and comfortable everyday wear</p>
-            <a href="#" class="btn-elegant mt-2">Shop Now</a>
+            <a href="{{route('product-details', $data->slug )}}" class="btn-elegant mt-2">Shop Now</a>
           </div>
         </div>
       </div>
-      <div class="col-md-4">
-        <div class="collection-card noory">
-          <img src="{{url('images/6/KRS_1843.jpg')}}" alt="Kaftans">
-          <div class="collection-overlay">
-            <h3 class="collection-title">Suits</h3>
-            <p>Flowing silhouettes for effortless style</p>
-            <a href="#" class="btn-elegant mt-2">Shop Now</a>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="collection-card noory">
-          <img src="{{url('images/7/KRS_1813.jpg')}}" alt="Silk Velvets">
-          <div class="collection-overlay">
-            <h3 class="collection-title">Silk Velvets</h3>
-            <p>Luxurious textures for special occasions</p>
-            <a href="#" class="btn-elegant mt-2">Shop Now</a>
-          </div>
-        </div>
-      </div>
+      @endforeach
+      @endif
+
+
+
+
+
     </div>
 
     <div class="row mt-4">
@@ -120,7 +138,7 @@ object-fit: fill;
           <div class="collection-overlay">
             <h3 class="collection-title">Noor Collection</h3>
             <p>Contemporary designs with traditional roots</p>
-            <a href="#" class="btn-elegant mt-2">Explore</a>
+            <a href="{{route('shop')}}" class="btn-elegant mt-2">Explore</a>
           </div>
         </div>
       </div>
@@ -130,7 +148,7 @@ object-fit: fill;
           <div class="collection-overlay">
             <h3 class="collection-title">Love Riot Collection</h3>
             <p>Bold patterns and vibrant expressions</p>
-            <a href="#" class="btn-elegant mt-2">Explore</a>
+            <a href="{{route('shop')}}" class="btn-elegant mt-2">Explore</a>
           </div>
         </div>
       </div>
@@ -176,72 +194,37 @@ object-fit: fill;
   <div class="container">
     <h2 class="section-title font-playfair">Featured Products</h2>
     <div class="product-grid">
-      <div class="product-card-elegant">
-        <img src="{{url('images/4/KRS_1853.jpg')}}" alt="Elegant Kurta" class="product-image">
-        <div class="product-info">
-          <h3 class="product-title">Embroidered Silk Kurta</h3>
-          <p class="product-price">INR (To Be Annonced)</p>
-          <div class="mt-3">
-            <a href="#" class="btn-elegant-cart">Add to Cart</a>
-          </div>
-        </div>
-      </div>
-      <div class="product-card-elegant">
-        <img src="{{url('images/8/KRS_1799.jpg')}}" alt="Designer Set" class="product-image">
-        <div class="product-info">
-          <h3 class="product-title">Designer Kurta Set</h3>
-          <p class="product-price">INR (To Be Annonced)</p>
-          <div class="mt-3">
-            <a href="#" class="btn-elegant-cart">Add to Cart</a>
-          </div>
-        </div>
-      </div>
-      <div class="product-card-elegant">
-        <img src="{{url('images/10/KRS_1760.jpg')}}" alt="Festive Wear" class="product-image">
-        <div class="product-info">
-          <h3 class="product-title">Festive Collection</h3>
-          <p class="product-price">INR (To Be Annonced)</p>
-          <div class="mt-3">
-            <a href="#" class="btn-elegant-cart">Add to Cart</a>
-          </div>
-        </div>
-      </div>
-      <div class="product-card-elegant">
-        <img src="{{url('images/11/KRS_1747.jpg')}}" alt="Casual Elegance" class="product-image">
-        <div class="product-info">
-          <h3 class="product-title">Casual Elegance</h3>
-          <p class="product-price">INR (To Be Annonced)</p>
-          <div class="mt-3">
-            <a href="#" class="btn-elegant-cart">Add to Cart</a>
-          </div>
-        </div>
-      </div>
 
-        <div class="product-card-elegant">
-        <img src="{{url('images/5/KRS_1737.jpg')}}" alt="Casual Elegance" class="product-image">
-        <div class="product-info">
-          <h3 class="product-title">Casual Elegance</h3>
-          <p class="product-price">INR (To Be Annonced)</p>
-          <div class="mt-3">
-            <a href="#" class="btn-elegant-cart">Add to Cart</a>
-          </div>
-        </div>
+        @if($featured->count() > 0)
+        @forEach($featured as $index)
+<div class="product-card-elegant">
+  <img src="{{url('public/assets/images/products/thumbnails/' .$index->thumbnail_image)}}" alt="Elegant Kurta" class="product-image">
+  <div class="product-info">
+    <h3 class="product-title">{{$index->name}}</h3>
+    <div class="price-wishlist-row">
+      <p class="product-price"><span>From INR</span> {{$index->sale_price}}</p>
+      <div class="wishlist-icon">
+        <a href="javascript:void(0);" class="wishlist-btn">
+          <i class="fa fa-heart-o"></i>
+        </a>
       </div>
+    </div>
+    <div class="mt-3">
+      <a href="{{route('addCart')}}" class="btn-elegant-cart">Add to Cart</a>
+    </div>
+  </div>
+</div>
 
-        <div class="product-card-elegant">
-        <img src="{{url('images/6/KRS_1842.jpg')}}" alt="Casual Elegance" class="product-image">
-        <div class="product-info">
-          <h3 class="product-title">Casual Elegance</h3>
-          <p class="product-price">INR (To Be Annonced)</p>
-          <div class="mt-3">
-            <a href="#" class="btn-elegant-cart">Add to Cart</a>
-          </div>
-        </div>
+
+
+       @endforeach
+      @endif
+
       </div>
     </div>
 
     <div class="text-center mt-5">
-      <a href="#" class="btn-elegant">View All Products</a>
+      <a href="{{route('shop')}}" class="btn-elegant">View All Products</a>
     </div>
   </div>
 </section>
@@ -257,7 +240,7 @@ object-fit: fill;
         <div class="ps-lg-5">
           <h2 class="font-playfair mb-4">Ready To Ship</h2>
           <p class="mb-4">Discover our curated selection of ready-to-ship pieces, perfect for those special moments that can't wait. Each piece is crafted with the same attention to detail and quality you expect from Jaipur Jazba.</p>
-          <a href="#" class="btn-elegant">Shop Ready to Ship</a>
+          <a href="{{route('shop')}}" class="btn-elegant">Shop Ready to Ship</a>
         </div>
       </div>
     </div>
@@ -524,6 +507,16 @@ object-fit: fill;
             this.style.background = '';
           }, 2000);
         }, 600);
+      });
+    });
+  });
+
+   document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".wishlist-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        let icon = this.querySelector("i");
+        icon.classList.toggle("fa-heart-o");
+        icon.classList.toggle("fa-heart");
       });
     });
   });
