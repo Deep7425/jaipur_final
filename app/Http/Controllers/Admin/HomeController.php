@@ -5,14 +5,30 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Brand;
+use App\Models\Order;
+use App\Models\Customer;
+use App\Models\orderDetails;
+use App\Models\shippingAddress;
+use App\Models\Coupon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
     public function index(Request $request){
-        return view('admin.index');
+
+        $orders = $orders = Order::with(['customer', 'orderDetails.product', 'shippingAddress'])
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+     $pendingOrdersCount = $orders->where('status', 'pending')->count();
+     $cancelledOrdersCount = $orders->where('status', 'cancelled')->count();
+       $pendingTotal = $orders->where('status', 'pending')->sum('total_amount');
+       $cancelledTotal = $orders->where('status', 'cancelled')->sum('total_amount');
+        return view('admin.index' , compact('orders' ,'pendingOrdersCount' ,'pendingTotal','cancelledTotal', 'cancelledOrdersCount'));
     }
 
     public function brands(Request $request){
@@ -97,12 +113,32 @@ class HomeController extends Controller
         }
     }
 
-    public function orders(Request $request){
-        return view('admin.orders');
+      public function Orders(Request $request)
+    {
+        $customerId = Auth::guard('customer')->id();
+
+        $orders = Order::with(['customer', 'orderDetails.product', 'shippingAddress'])
+            ->orderBy('created_at', 'desc')
+            ->paginate(10);
+
+        return view('admin.orders', compact('orders'));
     }
 
-    public function orderDetails(Request $request, $id){
-        return view('admin.order-details', compact('id'));
+    public function orderDetails(Request $request, $id)
+ {
+        try {
+            // $customerId = Auth::guard('customer')->id();
+
+            $order = Order::where('id', $id)
+                ->with(['orderDetails.product', 'shippingAddress', 'customer'])
+                ->firstOrFail();
+
+            return view('admin.admin-orderDetails', compact('order'));
+
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return redirect()->route('admin.orders')
+                ->with('error', 'Order not found or you do not have permission to view this order.');
+        }
     }
 
     public function orderTracking(Request $request){
@@ -110,12 +146,60 @@ class HomeController extends Controller
     }
 
     public function coupons(Request $request){
-        return view('admin.coupons');
+
+        $data = Coupon::where('is_active' , 1)->get();
+
+        return view('admin.coupons' ,compact('data'));
     }
 
-    public function users(Request $request){
-        return view('admin.users');
+    public function addCoupon(Request $request){
+
+        return view('admin.add-coupon');
     }
+
+      public function storeCoupon(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'code' => 'required|unique:coupons,code',
+            'type' => 'required|in:fixed,percentage',
+            'value' => 'required|numeric|min:0',
+            'cart_value' => 'required|numeric|min:0',
+            'expiry_date' => 'required|date|after_or_equal:today',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
+        }
+
+        $coupon = Coupon::create([
+            'code' => $request->code,
+            'name' => $request->code, // optional
+            'type' => $request->type,
+            'value' => $request->value,
+            'min_amount' => $request->cart_value,
+            'expires_at' => $request->expiry_date,
+            'starts_at' => now(),
+            'is_active' => 1,
+            'max_uses' => $request->max_uses,
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Coupon created successfully!',
+            'data' => $coupon
+        ]);
+    }
+
+
+public function users(Request $request)
+{
+    $data = Customer::withCount('orders') // 👈 Add this
+                    ->where('is_verified', 1)
+                    ->get();
+
+    return view('admin.users', compact('data'));
+}
+
 
     public function settings(Request $request){
         return view('admin.settings');

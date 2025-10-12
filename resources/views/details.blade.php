@@ -21,6 +21,17 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <main class="pt-90">
+
+        <!-- Success/Error Messages -->
+    @if(session('success'))
+      <div class="container">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          {{ session('success') }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      </div>
+    @endif
+
     <div class="mb-md-1 pb-md-3"></div>
     <section class="product-single container">
       <div class="row">
@@ -138,15 +149,39 @@
                 <div class="qty-control__reduce">-</div>
                 <div class="qty-control__increase">+</div>
               </div><!-- .qty-control -->
-              <button type="submit" class="btn btn-primary btn-addtocart js-open-aside" data-aside="cartDrawer">Add to
-                Cart</button>
+              {{-- <button type="submit" class="btn btn-primary btn-addtocart js-open-aside" data-aside="cartDrawer">Add to
+                Cart</button> --}}
+
+
+                <a href="{{route('add-to-cart', $data->id)}}"
+                  class="btn btn-primary btn-addtocart @if(isInCart($data->id)) btn-success @endif"
+                  title="@if(isInCart($data->id)) Add More @else Add To Cart @endif">
+                  @if(isInCart($data->id))
+                    Add More
+                  @else
+                    Add To Cart
+                  @endif
+                </a>
+
+
             </div>
           </form>
           <div class="product-single__addtolinks">
-            <a href="#" class="menu-link menu-link_us-s add-to-wishlist"><svg width="16" height="16" viewBox="0 0 20 20"
+
+            {{-- <a href="#" class="menu-link menu-link_us-s add-to-wishlist"><svg width="16" height="16" viewBox="0 0 20 20"
                 fill="none" xmlns="http://www.w3.org/2000/svg">
                 <use href="#icon_heart" />
-              </svg><span>Add to Wishlist</span></a>
+              </svg><span>Add to Wishlist</span></a> --}}
+
+   <a class="menu-link menu-link_us-s" href="@if(isInWishlist($data->id)) {{ route('remove-from-wishlist', $data->id) }} @else {{ route('add-to-wishlist', $data->id) }} @endif"
+                   class="pc__btn-wl position-absolute top-0 end-0 bg-transparent border-0 wishlist-toggle"
+                   title="@if(isInWishlist($data->id)) Remove from Wishlist @else Add To Wishlist @endif"
+                   data-product-id="{{ $data->id }}">
+                  <i class="fa @if(isInWishlist($data->id)) fa-heart text-danger @else fa-heart-o @endif" style="font-size: 18px;"></i>Add to Wishlist
+                </a>
+
+
+
             <share-button class="share-button">
               <button class="menu-link menu-link_us-s to-share border-0 bg-transparent d-flex align-items-center">
                 <svg width="16" height="19" viewBox="0 0 16 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -442,15 +477,21 @@
                $firstImage = $images[0] ?? $product->image;   ?>
             <div class="swiper-slide product-card">
               <div class="pc__img-wrapper">
-                <a href="details.html">
+                <a href="{{route('product-details', $product->slug )}}">
                   <img loading="lazy" src="{{url('public/assets/images/products/'. $firstImage )}}" width="330" height="400"
                     alt="Cropped Faux leather Jacket" class="pc__img">
                   <img loading="lazy" src="{{url('public/assets/images/products/'. $firstImage )}}" width="330" height="400"
                     alt="Cropped Faux leather Jacket" class="pc__img pc__img-second">
                 </a>
-                <button
-                  class="pc__atc btn anim_appear-bottom btn position-absolute border-0 text-uppercase fw-medium js-add-cart js-open-aside"
-                  data-aside="cartDrawer" title="Add To Cart">Add To Cart</button>
+                <a href="{{route('add-to-cart', $product->id)}}"
+                  class="pc__atc btn anim_appear-bottom btn position-absolute border-0 text-uppercase fw-medium @if(isInCart($product->id)) btn-success @endif"
+                  title="@if(isInCart($product->id)) Add More @else Add To Cart @endif">
+                  @if(isInCart($product->id))
+                    Add More
+                  @else
+                    Add To Cart
+                  @endif
+                </a>
               </div>
 
               <div class="pc__info position-relative">

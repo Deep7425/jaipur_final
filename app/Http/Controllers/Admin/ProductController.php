@@ -45,9 +45,16 @@ public function store(Request $request)
         'thumbnail_status' => 'required|in:show,hide',
         'category_id' => 'nullable|integer',
         'brand_id' => 'nullable|integer',
+
+        // ✅ validate sizes (array, min 1 required)
+        'sizes' => 'required|array|min:1',
+        'sizes.*' => 'string|in:s,m,xl,d-xl',
     ]);
 
-    $data = $request->except(['image']); // note: form field is `image[]`
+    $data = $request->except(['image']);
+
+    // ✅ Store sizes as JSON
+    $data['sizes'] = json_encode($request->sizes);
 
     // Handle multiple product images
     $imageNames = [];
@@ -58,7 +65,7 @@ public function store(Request $request)
             $imageNames[] = $imageName;
         }
     }
-    $data['image'] = json_encode($imageNames); // 👈 match DB column name (`image`)
+    $data['image'] = json_encode($imageNames);
 
     // Handle thumbnail image upload
     if ($request->hasFile('thumbnail_image')) {
@@ -77,6 +84,7 @@ public function store(Request $request)
 
     return redirect()->route('admin.products.index')->with('success', 'Product created successfully!');
 }
+
 
 
     public function show(Product $product)

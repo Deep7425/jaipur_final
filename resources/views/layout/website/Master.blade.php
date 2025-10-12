@@ -8,12 +8,12 @@
   <meta name="author" content="Jaipur Jazbaa" />
   <meta name="description" content="@yield('description', 'Discover our exquisite collection of handcrafted Indian wear, where tradition meets contemporary style')">
   <link rel="shortcut icon" href="{{url('assets/images/favicon.ico')}}" type="image/x-icon">
-  
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.gstatic.com/">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <!-- CSS -->
   <link rel="stylesheet" href="{{url('assets/css/plugins/swiper.min.css')}}" type="text/css" />
   <link rel="stylesheet" href="{{url('assets/css/style.css')}}" type="text/css" />
@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
     integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw=="
     crossorigin="anonymous" referrerpolicy="no-referrer">
-  
+
   <style>
     :root {
       --primary-color: #f5f2f0;
@@ -241,16 +241,16 @@
       .hero-title {
         font-size: 2.5rem;
       }
-      
+
       .section-title {
         font-size: 2rem;
       }
-      
+
       .celebrity-image {
         width: 150px;
         height: 150px;
       }
-      
+
       .newsletter-form {
         flex-direction: column;
       }
@@ -271,7 +271,7 @@
     .text-decoration-none { text-decoration: none; }
     .list-unstyled { list-style: none; padding: 0; }
   </style>
-  
+
   @yield('additional_css')
 </head>
 
@@ -351,7 +351,80 @@
   <script src="{{url('assets/js/plugins/bootstrap.bundle.min.js')}}"></script>
   <script src="{{url('assets/js/plugins/swiper.min.js')}}"></script>
   <script src="{{url('assets/js/theme.js')}}"></script>
-  
+
+  <!-- Dropdown and Header Functionality -->
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize Bootstrap dropdowns
+    var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'));
+    var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
+      return new bootstrap.Dropdown(dropdownToggleEl);
+    });
+
+    // Ensure dropdowns work on all pages
+    document.addEventListener('click', function(e) {
+      // Handle dropdown toggle clicks
+      if (e.target.closest('.dropdown-toggle')) {
+        e.preventDefault();
+        e.stopPropagation();
+        const dropdown = e.target.closest('.dropdown');
+        const dropdownMenu = dropdown.querySelector('.dropdown-menu');
+        const toggle = dropdown.querySelector('.dropdown-toggle');
+        const isOpen = dropdownMenu.classList.contains('show');
+
+        // Close all other dropdowns first
+        document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
+          menu.classList.remove('show');
+          const otherToggle = menu.previousElementSibling;
+          if (otherToggle) {
+            otherToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // Toggle current dropdown
+        if (!isOpen) {
+          dropdownMenu.classList.add('show');
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+      } else if (!e.target.closest('.dropdown-menu')) {
+        // Close dropdowns when clicking outside
+        document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
+          menu.classList.remove('show');
+          const toggle = menu.previousElementSibling;
+          if (toggle) {
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    });
+
+    // Handle escape key to close dropdowns
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
+          menu.classList.remove('show');
+          const toggle = menu.previousElementSibling;
+          if (toggle) {
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    });
+
+    // Force re-initialize dropdowns if Bootstrap is loaded later
+    setTimeout(function() {
+      if (typeof bootstrap !== 'undefined' && bootstrap.Dropdown) {
+        var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'));
+        dropdownElementList.forEach(function (dropdownToggleEl) {
+          if (!bootstrap.Dropdown.getInstance(dropdownToggleEl)) {
+            new bootstrap.Dropdown(dropdownToggleEl);
+          }
+        });
+      }
+    }, 100);
+  });
+  </script>
+
   @yield('additional_js')
 </body>
 

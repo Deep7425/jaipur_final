@@ -75,6 +75,34 @@ object-fit: fill;
 }
 
 </style>
+
+@if(session('success'))
+<div class="container" style="position: absolute; top: 128px; left: 0; right: 0; z-index: 1000;">
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    {{ session('success') }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+</div>
+@endif
+
+@if(session('error'))
+<div class="container" style="position: absolute; top: 128px; left: 0; right: 0; z-index: 1000;">
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    {{ session('error') }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+</div>
+@endif
+
+@if(session('info'))
+<div class="container" style="position: absolute; top: 128px; left: 0; right: 0; z-index: 1000;">
+  <div class="alert alert-info alert-dismissible fade show" role="alert">
+    {{ session('info') }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+</div>
+@endif
+
 <!-- Hero Section -->
 <section class="hero-section">
   <div class="container">
@@ -204,13 +232,22 @@ object-fit: fill;
     <div class="price-wishlist-row">
       <p class="product-price"><span>From INR</span> {{$index->sale_price}}</p>
       <div class="wishlist-icon">
-        <a href="javascript:void(0);" class="wishlist-btn">
-          <i class="fa fa-heart-o"></i>
+        <a href="@if(isInWishlist($index->id)) {{ route('remove-from-wishlist', $index->id) }} @else {{ route('add-to-wishlist', $index->id) }} @endif"
+           class="wishlist-btn wishlist-toggle"
+           data-product-id="{{ $index->id }}"
+           title="@if(isInWishlist($index->id)) Remove from Wishlist @else Add To Wishlist @endif">
+          <i class="fa @if(isInWishlist($index->id)) fa-heart text-danger @else fa-heart-o @endif"></i>
         </a>
       </div>
     </div>
     <div class="mt-3">
-      <a href="{{route('addCart')}}" class="btn-elegant-cart">Add to Cart</a>
+      <a href="{{route('add-to-cart', $index->id)}}" class="btn-elegant-cart @if(isInCart($index->id)) btn-success @endif" title="@if(isInCart($index->id)) Add More @else Add To Cart @endif">
+        @if(isInCart($index->id))
+          Add More
+        @else
+          Add to Cart
+        @endif
+      </a>
     </div>
   </div>
 </div>
@@ -472,9 +509,6 @@ object-fit: fill;
 
     cartButtons.forEach(button => {
       button.addEventListener('click', function(e) {
-        // Prevent default for demo
-        e.preventDefault();
-
         // Create ripple effect
         const ripple = document.createElement('span');
         const rect = this.getBoundingClientRect();
@@ -492,33 +526,15 @@ object-fit: fill;
         // Add loading state
         this.classList.add('loading');
 
-        // Remove ripple and loading after animation
+        // Remove ripple after animation
         setTimeout(() => {
           ripple.remove();
           this.classList.remove('loading');
-
-          // Show success feedback
-          const originalText = this.innerHTML;
-          this.innerHTML = '✓ Added!';
-          this.style.background = 'linear-gradient(135deg, #28a745 0%, #20c997 100%)';
-
-          setTimeout(() => {
-            this.innerHTML = originalText;
-            this.style.background = '';
-          }, 2000);
         }, 600);
       });
     });
   });
 
-   document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll(".wishlist-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        let icon = this.querySelector("i");
-        icon.classList.toggle("fa-heart-o");
-        icon.classList.toggle("fa-heart");
-      });
-    });
-  });
+
 </script>
 @endsection

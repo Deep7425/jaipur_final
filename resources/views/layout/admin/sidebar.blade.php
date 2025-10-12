@@ -88,11 +88,11 @@
                                 <div class="text">Orders</div>
                             </a>
                         </li>
-                        <li class="sub-menu-item">
+                        {{-- <li class="sub-menu-item">
                             <a href="{{url('/admin/order-tracking')}}" class="{{Request::is('admin/order-tracking') ? 'active' : ''}}">
                                 <div class="text">Order tracking</div>
                             </a>
-                        </li>
+                        </li> --}}
                     </ul>
                 </li>
                 <li class="menu-item">

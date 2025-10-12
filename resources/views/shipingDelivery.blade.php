@@ -66,7 +66,7 @@
                 For any queries related to shipping or delivery, feel free to reach out at
                 <a href="mailto:support@jaipurjazba.com" class="text-amber-600 font-medium hover:underline">
                     support@jaipurjazba.com
-                </a> or call us at <strong>+91-XXXXXXXXXX</strong>.
+                </a> or call us at <strong> +91 9119124094</strong>.
             </p>
         </div>
     </div>

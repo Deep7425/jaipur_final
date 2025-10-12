@@ -121,13 +121,13 @@
         <div class="header-grid">
             <div class="popup-wrap message type-header">
                 <div class="dropdown">
-                    <button class="btn btn-secondary dropdown-toggle" type="button"
+                    {{-- <button class="btn btn-secondary dropdown-toggle" type="button"
                         id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
                         <span class="header-item">
                             <span class="text-tiny">1</span>
                             <i class="icon-bell"></i>
                         </span>
-                    </button>
+                    </button> --}}
                     <ul class="dropdown-menu dropdown-menu-end has-content"
                         aria-labelledby="dropdownMenuButton2">
                         <li>
@@ -187,39 +187,6 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end has-content"
                         aria-labelledby="dropdownMenuButton3">
-                        <li>
-                            <a href="{{url('/admin/profile')}}" class="user-item">
-                                <div class="icon">
-                                    <i class="icon-user"></i>
-                                </div>
-                                <div class="body-title-2">Account</div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{url('/admin/messages')}}" class="user-item">
-                                <div class="icon">
-                                    <i class="icon-mail"></i>
-                                </div>
-                                <div class="body-title-2">Inbox</div>
-                                <div class="number">27</div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{url('/admin/tasks')}}" class="user-item">
-                                <div class="icon">
-                                    <i class="icon-file-text"></i>
-                                </div>
-                                <div class="body-title-2">Taskboard</div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{url('/admin/support')}}" class="user-item">
-                                <div class="icon">
-                                    <i class="icon-headphones"></i>
-                                </div>
-                                <div class="body-title-2">Support</div>
-                            </a>
-                        </li>
                         <li>
                             <form method="POST" action="{{ route('admin.logout') }}" style="margin: 0;">
                                 @csrf

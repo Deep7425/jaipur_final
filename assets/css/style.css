@@ -10307,7 +10307,9 @@ textarea.form-control-lg {
   left: 1.25rem; }
 
 .pc__info {
-  margin-top: 1rem; }
+  margin-top: 1rem;
+  margin-left: 20px;
+}
   .pc__info.hover__content {
     margin-top: 0;
     min-width: auto;
@@ -12860,10 +12862,10 @@ textarea.form-control-lg {
         height: 43.75rem; } }
 
 .slideshow_small {
-  height: 20rem; }
+  height: 90vh; }
   @media (min-width: 992px) {
     .slideshow_small {
-      height: 28.125rem; } }
+      height: 90vh; } }
 
 .swiper-slide {
   overflow: hidden; }

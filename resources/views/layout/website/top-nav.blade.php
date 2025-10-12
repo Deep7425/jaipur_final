@@ -29,8 +29,8 @@
     <nav class="mobile-nav-links">
       <ul class="list-unstyled">
         <li><a href="{{url('/')}}" class="mobile-nav-link">Home</a></li>
-        <li><a href="#" class="mobile-nav-link">Shop All</a></li>
-        <li>
+        <li><a href="{{route('shop')}}" class="mobile-nav-link">Shop</a></li>
+        {{-- <li>
           <a href="#" class="mobile-nav-link mobile-nav-toggle" data-target="collections">
             Collections <span class="mobile-nav-arrow">›</span>
           </a>
@@ -41,17 +41,17 @@
             <li><a href="#" class="mobile-nav-link">Silk Velvets</a></li>
             <li><a href="#" class="mobile-nav-link">Ready to Ship</a></li>
           </ul>
-        </li>
-        <li>
+        </li> --}}
+        {{-- <li>
           <a href="#" class="mobile-nav-link mobile-nav-toggle" data-target="special-collections">
             Special Collections <span class="mobile-nav-arrow">›</span>
           </a>
-          {{-- <ul class="mobile-submenu" id="special-collections">
+          <ul class="mobile-submenu" id="special-collections">
             <li><a href="{{url('/collections/indra')}}" class="mobile-nav-link">Indra</a></li>
             <li><a href="{{url('/collections/love-riot')}}" class="mobile-nav-link">Love Riot</a></li>
             <li><a href="{{url('/collections/daur')}}" class="mobile-nav-link">Daur</a></li>
-          </ul> --}}
-        </li>
+          </ul>
+        </li> --}}
         <li><a href="{{url('/about')}}" class="mobile-nav-link">About</a></li>
         <li><a href="{{url('/contact')}}" class="mobile-nav-link">Contact</a></li>
       </ul>
@@ -61,10 +61,10 @@
     <div class="mobile-account-section">
       <h5>My Account</h5>
       <ul class="list-unstyled">
-        <li><a href="#" class="mobile-nav-link">Sign In</a></li>
-        <li><a href="#" class="mobile-nav-link">Create Account</a></li>
-        <li><a href="#" class="mobile-nav-link">Wishlist</a></li>
-        <li><a href="#" class="mobile-nav-link">Shopping Cart</a></li>
+        <li><a href="{{ route('customer.login') }}" class="mobile-nav-link">Sign In</a></li>
+        <li><a href="{{ route('customer.register') }}" class="mobile-nav-link">Create Account</a></li>
+        <li><a href="{{route('wishlist')}}" class="mobile-nav-link">Wishlist</a></li>
+        <li><a href="{{route('cart')}}" class="mobile-nav-link">Shopping Cart</a></li>
       </ul>
     </div>
 
@@ -78,7 +78,7 @@
         <a href="https://www.instagram.com/jaipur_jazba?igsh=dnRwcWZhOWxtY3I1" target="__blank" class="mobile-social-link">
           <i class="fa fa-instagram"></i>
         </a>
-       
+
       </div>
     </div>
   </div>

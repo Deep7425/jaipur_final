@@ -21,6 +21,34 @@
 
 
   <main class="pt-10">
+
+    <!-- Success/Error Messages -->
+    @if(session('success'))
+      <div class="container">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          {{ session('success') }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      </div>
+    @endif
+
+    @if(session('error'))
+      <div class="container">
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          {{ session('error') }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      </div>
+    @endif
+
+    @if(session('info'))
+      <div class="container">
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+          {{ session('info') }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      </div>
+    @endif
     <section class="shop-main container d-flex pt-4 pt-xl-5">
       <div class="shop-sidebar side-sticky bg-body" id="shopFilter">
         <div class="aside-header d-flex d-lg-none align-items-center">
@@ -52,7 +80,7 @@
                     @if(count(getCategory()) > 0 )
                     @foreach(getCategory() as $cat)
                   <li class="list-item">
-                    <a href="#" class="menu-link py-1">{{$cat->name}}</a>
+                    <a href="{{ route('shop', ['category_id' => $cat->id]) }}" class="menu-link py-1"> {{ $cat->name }}</a>
                   </li>
                   @endforeach
                   @endif
@@ -61,12 +89,13 @@
             </div>
           </div>
         </div>
-    <div class="accordion" id="categories-list">
+
+        <div class="accordion" id="categories-list">
           <div class="accordion-item mb-4 pb-3">
             <h5 class="accordion-header" id="accordion-heading-1">
               <button class="accordion-button p-0 border-0 fs-5 text-uppercase" type="button" data-bs-toggle="collapse"
                 data-bs-target="#accordion-filter-1" aria-expanded="true" aria-controls="accordion-filter-1">
-                 Collections
+                 Brand
                 <svg class="accordion-button__icon type2" viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg">
                   <g aria-hidden="true" stroke="none" fill-rule="evenodd">
                     <path
@@ -83,7 +112,9 @@
                     @if(count(getBrand()) > 0 )
                     @foreach(getBrand() as $cat)
                   <li class="list-item">
-                    <a href="#" class="menu-link py-1">{{$cat->name}}</a>
+                    <a href="{{ route('shop', ['brand_id' => $cat->id]) }}" class="menu-link py-1">
+                            {{ $cat->name }}
+                            </a>
                   </li>
                   @endforeach
                   @endif
@@ -111,11 +142,12 @@
               aria-labelledby="accordion-heading-size" data-bs-parent="#size-filters">
               <div class="accordion-body px-0 pb-0">
                 <div class="d-flex flex-wrap">
-                  <a href="#" class="swatch-size btn btn-sm btn-outline-light mb-3 me-3 js-filter">S</a>
-                  <a href="#" class="swatch-size btn btn-sm btn-outline-light mb-3 me-3 js-filter">M</a>
-                  <a href="#" class="swatch-size btn btn-sm btn-outline-light mb-3 me-3 js-filter">L</a>
-                  <a href="#" class="swatch-size btn btn-sm btn-outline-light mb-3 me-3 js-filter">XL</a>
-                  <a href="#" class="swatch-size btn btn-sm btn-outline-light mb-3 me-3 js-filter">XXL</a>
+<a href="{{ route('shop', 's') }}" class="swatch-size btn btn-sm btn-outline-light mb-3 me-3 ">S</a>
+<a href="{{ route('shop', 'm') }}" class="swatch-size btn btn-sm btn-outline-light mb-3 me-3 ">M</a>
+<a href="{{ route('shop', 'l') }}" class="swatch-size btn btn-sm btn-outline-light mb-3 me-3 ">L</a>
+<a href="{{ route('shop', 'xl') }}" class="swatch-size btn btn-sm btn-outline-light mb-3 me-3 ">XL</a>
+<a href="{{ route('shop', 'xxl') }}" class="swatch-size btn btn-sm btn-outline-light mb-3 me-3 ">XXL</a>
+
                 </div>
               </div>
             </div>
@@ -140,16 +172,13 @@
             <div id="accordion-filter-price" class="accordion-collapse collapse show border-0"
               aria-labelledby="accordion-heading-price" data-bs-parent="#price-filters">
               <input class="price-range-slider" type="text" name="price_range" value="" data-slider-min="10"
-                data-slider-max="1000" data-slider-step="5" data-slider-value="[250,450]" data-currency="₹" />
+                data-slider-max="10000" data-slider-step="5" data-slider-value="[250,450]" data-currency="₹" />
               <div class="price-range__info d-flex align-items-center mt-2">
-                <div class="me-auto">
-                  <span class="text-secondary">Min Price: </span>
-                  <span class="price-range__min">₹250</span>
-                </div>
-                <div>
-                  <span class="text-secondary">Max Price: </span>
-                  <span class="price-range__max">₹4050</span>
-                </div>
+              <form action="{{ route('shop') }}" method="GET">
+                    <input type="hidden" name="min_price" id="min_price" value="250">
+                    <input type="hidden" name="max_price" id="max_price" value="10000">
+                    <button type="submit" class="btn btn-primary btn-sm mt-2">Apply</button>
+                </form>
               </div>
             </div>
           </div>
@@ -185,7 +214,7 @@
                 </div>
                 <div class="slide-split_media position-relative">
                   <div class="slideshow-bg" style="background-color: #f5e6e0;">
-                    <img loading="lazy" src="{{url('assets/images/shop/shop3.png')}}" width="630" height="420"
+                    <img loading="lazy" src="{{url('assets/images/shop/jj_new/4/krs_3604.jpg')}}" width="630" height="420"
                       alt="Women's accessories" class="slideshow-bg__img object-fit-fill" />
                   </div>
                 </div>
@@ -206,7 +235,7 @@
                 </div>
                 <div class="slide-split_media position-relative">
                   <div class="slideshow-bg" style="background-color: #f5e6e0;">
-                     <img loading="lazy" src="{{url('assets/images/shop/shop4.png')}}" width="630" height="420"
+                     <img loading="lazy" src="{{url('assets/images/shop/jj_new/2/krs_3585.jpg')}}" width="630" height="420"
                       alt="Women's accessories" class="slideshow-bg__img object-fit-fill" />
                   </div>
                 </div>
@@ -228,7 +257,7 @@
                 </div>
                 <div class="slide-split_media position-relative">
                   <div class="slideshow-bg" style="background-color: #f5e6e0;">
-                     <img loading="lazy" src="{{url('assets/images/shop/shop2.png')}}" width="630" height="420"
+                     <img loading="lazy" src="{{url('assets/images/shop/jj_new/7/krs_3690.jpg')}}" width="630" height="420"
                       alt="Women's accessories" class="slideshow-bg__img object-fit-fill" />
                   </div>
                 </div>
@@ -250,7 +279,7 @@
                 </div>
                 <div class="slide-split_media position-relative">
                   <div class="slideshow-bg" style="background-color: #f5e6e0;">
-                     <img loading="lazy" src="{{url('assets/images/shop/shop5.png')}}" width="630" height="420"
+                     <img loading="lazy" src="{{url('assets/images/shop/jj_new/5/krs_3638.jpg')}}" width="630" height="420"
                       alt="Women's accessories" class="slideshow-bg__img object-fit-fill" />
                   </div>
                 </div>
@@ -271,7 +300,7 @@
                 </div>
                 <div class="slide-split_media position-relative">
                   <div class="slideshow-bg" style="background-color: #f5e6e0;">
-                    <img loading="lazy" src="{{url('assets/images/shop/shop6.png')}}" width="630" height="420"
+                    <img loading="lazy" src="{{url('assets/images/shop/jj_new/6/krs_3671.jpg')}}" width="630" height="420"
                       alt="Women's accessories" class="slideshow-bg__img object-fit-fill" />
                   </div>
                 </div>
@@ -357,9 +386,15 @@
                       <use href="#icon_next_sm" />
                     </svg></span>
                 </div>
-                <button
-                  class="pc__atc btn anim_appear-bottom btn position-absolute border-0 text-uppercase fw-medium js-add-cart js-open-aside"
-                  data-aside="cartDrawer" title="Add To Cart">Add To Cart</button>
+                <a href="{{route('add-to-cart', $item->id)}}"
+                  class="pc__atc btn anim_appear-bottom btn position-absolute border-0 text-uppercase fw-medium @if(isInCart($item->id)) btn-success @endif"
+                  title="@if(isInCart($item->id)) Add More @else Add To Cart @endif">
+                  @if(isInCart($item->id))
+                    Add More
+                  @else
+                    Add To Cart
+                  @endif
+                </a>
               </div>
 
               <div class="pc__info position-relative">
@@ -389,12 +424,12 @@
                   <span class="reviews-note text-lowercase text-secondary ms-1">1k+ reviews</span>
                 </div>
 
-                <button class="pc__btn-wl position-absolute top-0 end-0 bg-transparent border-0 js-add-wishlist"
-                  title="Add To Wishlist">
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <use href="#icon_heart" />
-                  </svg>
-                </button>
+                <a href="@if(isInWishlist($item->id)) {{ route('remove-from-wishlist', $item->id) }} @else {{ route('add-to-wishlist', $item->id) }} @endif"
+                   class="pc__btn-wl position-absolute top-0 end-0 bg-transparent border-0 wishlist-toggle"
+                   title="@if(isInWishlist($item->id)) Remove from Wishlist @else Add To Wishlist @endif"
+                   data-product-id="{{ $item->id }}">
+                  <i class="fa @if(isInWishlist($item->id)) fa-heart text-danger @else fa-heart-o @endif" style="font-size: 18px;"></i>
+                </a>
               </div>
             </div>
           </div>
@@ -404,7 +439,6 @@
             <div class="alert alert-info">No products found</div>
           </div>
           @endif
-
         </div>
 
 
@@ -424,12 +458,36 @@
   <div class="page-overlay"></div>
 
   <script src="assets/js/plugins/jquery.min.js"></script>
-  <script src="assets/js/plugins/bootstrap.bundle.min.js"></script>
+  {{-- <script src="assets/js/plugins/bootstrap.bundle.min.js"></script> --}}
   <script src="assets/js/plugins/bootstrap-slider.min.js"></script>
   <script src="assets/js/plugins/swiper.min.js"></script>
   <script src="assets/js/plugins/countdown.js"></script>
   <script src="assets/js/theme.js"></script>
 
+  <script>
+  // Auto-hide alerts after 3 seconds
+  document.addEventListener('DOMContentLoaded', function() {
+      const alerts = document.querySelectorAll('.alert');
+      alerts.forEach(alert => {
+          setTimeout(() => {
+              if (alert) {
+                  alert.style.transition = 'opacity 0.5s';
+                  alert.style.opacity = '0';
+                  setTimeout(() => {
+                      if (alert.parentNode) {
+                          alert.parentNode.removeChild(alert);
+                      }
+                  }, 500);
+              }
+          }, 3000);
+      });
+  });
 
+  $(".price-range-slider").on("change", function () {
+    let values = $(this).val().split(",");
+    $("#min_price").val(values[0]);
+    $("#max_price").val(values[1]);
+});
+  </script>
 
   @endsection

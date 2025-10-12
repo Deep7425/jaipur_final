@@ -3,11 +3,16 @@
   <div class="container">
     <h2 class="newsletter-title font-playfair" style="color: var(--white);">Get On The List</h2>
     <p class="mb-4">A window to our world. Sign up to make the most of your shopping experience.</p>
-    <form class="newsletter-form" action="#" method="POST">
-      @csrf
-      <input type="email" name="email" class="newsletter-input" placeholder="Enter your email" required>
-      <button type="submit" class="btn-elegant">Join</button>
-    </form>
+   <form class="newsletter-form" action="{{ route('newsletter') }}" method="POST">
+    @csrf
+    <input type="email" name="email" class="newsletter-input" placeholder="Enter your email" required>
+    <button type="submit" class="btn-elegant">Join</button>
+</form>
+
+@if(session('success'))
+    <p class="text-success mt-2">{{ session('success') }}</p>
+@endif
+
   </div>
 </section>
 
@@ -36,9 +41,9 @@
         <ul class="list-unstyled">
           <li class="mb-2"><a href="{{route('shop')}}" class="text-dark text-decoration-none">New Arrivals</a></li>
           <li class="mb-2"><a href="{{route('shop')}}" class="text-dark text-decoration-none">Kurta Sets</a></li>
-          <li class="mb-2"><a href="{{route('shop')}}" class="text-dark text-decoration-none">Kaftans</a></li>
+          <li class="mb-2"><a href="{{route('shop')}}" class="text-dark text-decoration-none">Kurta Skirt</a></li>
           {{-- <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Occasion Wear</a></li> --}}
-          <li class="mb-2"><a href="{{route('shop')}}" class="text-dark text-decoration-none">Ready to Ship</a></li>
+
         </ul>
       </div>
 
@@ -47,9 +52,10 @@
         <h5 class="mb-3 font-weight-600">Support</h5>
         <ul class="list-unstyled">
           <li class="mb-2"><a href="{{url('/contact')}}" class="text-dark text-decoration-none">Contact Us</a></li>
-          <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Shipping & Delivery</a></li>
+          <li class="mb-2"><a href="{{route('shippingDelivery')}}" class="text-dark text-decoration-none">Shipping & Delivery</a></li>
           {{-- <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Returns/Exchange</a></li> --}}
           {{-- <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Size Guide</a></li> --}}
+          <li class="mb-2"><a href="{{route('cancellationRefund')}}" class="text-dark text-decoration-none">Cancellation & Refund</a></li>
           <li class="mb-2"><a href="{{route('FaQ')}}" class="text-dark text-decoration-none">FAQs</a></li>
         </ul>
       </div>
@@ -86,8 +92,9 @@
         <p class="mb-0 text-muted">&copy; 2025 Jaipur Jazba. All rights reserved.</p>
       </div>
       <div class="col-md-6 text-md-end">
-        <a href="#" class="text-dark text-decoration-none me-3">Privacy Policy</a>
-        <a href="#" class="text-dark text-decoration-none">Terms & Conditions</a>
+        <a href="{{route('privacy-policy')}}" class="text-dark text-decoration-none me-3">Privacy Policy</a>
+        <a href="{{route('term-condition')}}" class="text-dark text-decoration-none">Terms & Conditions</a>
+
       </div>
     </div>
   </div>
