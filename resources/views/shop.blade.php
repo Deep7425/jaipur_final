@@ -9,7 +9,6 @@
 
   <style>
 
-
     .logo__image {
       max-width: 220px;
     }
@@ -386,15 +385,17 @@
                       <use href="#icon_next_sm" />
                     </svg></span>
                 </div>
-                <a href="{{route('add-to-cart', $item->id)}}"
-                  class="pc__atc btn anim_appear-bottom btn position-absolute border-0 text-uppercase fw-medium @if(isInCart($item->id)) btn-success @endif"
-                  title="@if(isInCart($item->id)) Add More @else Add To Cart @endif">
-                  @if(isInCart($item->id))
+             <a href="javascript:void(0)"
+                class="pc__atc btn anim_appear-bottom btn position-absolute border-0 text-uppercase fw-medium add-to-cart-btn @if(isInCart($item->id)) btn-success @endif"
+                data-product-id="{{ $item->id }}"
+                title="@if(isInCart($item->id)) Add More @else Add To Cart @endif">
+                @if(isInCart($item->id))
                     Add More
-                  @else
+                @else
                     Add To Cart
-                  @endif
+                @endif
                 </a>
+
               </div>
 
               <div class="pc__info position-relative">
@@ -450,6 +451,41 @@
     </section>
   </main>
 
+
+ <!-- Size Selection Modal -->
+<div class="modal fade" id="sizeSelectModal" tabindex="-1" aria-labelledby="sizeSelectModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" id="sizeSelectModalLabel">Select Size</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="sizeForm">
+          <input type="hidden" name="product_id" id="selectedProductId">
+
+          <div class="sizes d-flex flex-wrap gap-2">
+            <label><input type="radio" name="size" value="S" required> S</label>
+            <label><input type="radio" name="size" value="M"> M</label>
+            <label><input type="radio" name="size" value="L"> L</label>
+            <label><input type="radio" name="size" value="XL"> XL</label>
+            <label><input type="radio" name="size" value="XXL"> XXL</label>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" id="confirmAddToCart" class="btn btn-primary">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  {{-- Add to Cart Modal --}}
+
+
   <hr class="mt-5 text-secondary" />
 
 
@@ -488,6 +524,87 @@
     $("#min_price").val(values[0]);
     $("#max_price").val(values[1]);
 });
+
+
+
+$(document).ready(function () {
+    let selectedProductId = null;
+
+    // 🟢 When user clicks "Add to Cart"
+    $('.add-to-cart-btn').on('click', function () {
+        selectedProductId = $(this).data('product-id');
+
+        $('#selectedProductId').val(selectedProductId);
+         const productId = $('#selectedProductId').val();
+
+        $('#sizeSelectModal').modal('show');
+    });
+
+    // 🟢 When user confirms size and clicks "Add to Cart"
+    // $('#confirmAddToCart').on('click', function () {
+    //     const size = $('input[name="size"]:checked').val();
+
+    //     if (!size) {
+    //         alert('Please select a size.');
+    //         return;
+    //     }
+
+    //     const productId = $('#selectedProductId').val();
+    //     alert(productId)
+
+    //     // Send AJAX to add product with selected size
+
+
+    //         $.ajax({
+    //         url: `/add-to-cart/${productId}`,
+    //         method: "POST",
+    //         data: {
+    //             _token: "{{ csrf_token() }}",
+    //             size: size
+    //         },
+    //         success: function (response) {
+    //             $('#sizeSelectModal').modal('hide');
+    //             alert('Product added to cart successfully!');
+    //             location.reload();
+    //         }
+    //     });
+    // });
+
+
+
+$(document).on('click', '#confirmAddToCart', function() {
+    const productId = $('#selectedProductId').val();
+    const size = $('input[name="size"]:checked').val();
+
+            if (!size) {
+                alert('Please select a size.');
+                return;
+            }
+
+    $.ajax({
+        url: "{{ route('add-to-cart', ['id' => ':id']) }}".replace(':id', productId),
+        method: "POST",
+        data: {
+            _token: "{{ csrf_token() }}",
+            size: size
+        },
+        success: function(response) {
+            $('#sizeSelectModal').modal('hide');
+            alert('Product added to cart successfully!');
+            location.reload();
+        },
+        error: function(xhr) {
+            alert(xhr.responseJSON?.message || 'Something went wrong.');
+        }
+    });
+});
+
+
+
+
+});
+
+
   </script>
 
   @endsection

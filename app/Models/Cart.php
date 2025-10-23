@@ -16,7 +16,8 @@ class Cart extends Model
         'price',
         'quantity',
         'image',
-        'sku'
+        'sku',
+        'size'
     ];
 
     // Optional: relation to user

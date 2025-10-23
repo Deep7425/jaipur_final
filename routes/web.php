@@ -27,7 +27,7 @@ Route::get('cancellation-refund', [WebsiteController::class, 'cancellationRefund
 // Cart Routes (Protected by Customer Authentication)
 Route::middleware('customer.auth')->group(function () {
     Route::get('/cart', [CartController::class, 'index'])->name('cart');
-    Route::get('/add-to-cart/{id}', [CartController::class, 'addToCart'])->name('add-to-cart');
+    Route::post('/add-to-cart/{id}', [CartController::class, 'addToCart'])->name('add-to-cart');
     Route::post('/update-cart', [CartController::class, 'updateCart'])->name('update-cart');
     Route::get('/remove-from-cart/{id}', [CartController::class, 'removeFromCart'])->name('remove-from-cart');
 

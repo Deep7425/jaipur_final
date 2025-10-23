@@ -238,6 +238,7 @@
                     <th class="text-center">Price</th>
                     <th class="text-center">Quantity</th>
                     <th class="text-center">Subtotal</th>
+                    <th class="text-center">Size</th>
                     <th class="text-center">Action</th>
                   </tr>
                 </thead>
@@ -265,6 +266,7 @@
                       <td class="text-center">₹{{ number_format($item->price, 2) }}</td>
                       <td class="text-center">{{ $item->quantity }}</td>
                       <td class="text-center"><strong>₹{{ number_format($item->subtotal, 2) }}</strong></td>
+                      <td  class="text-center">{{ $item->size }}</td>
                       <td class="text-center">
                         @if($item->product)
                           <a href="{{ route('product-details', $item->product->slug) }}"

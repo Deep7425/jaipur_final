@@ -793,6 +793,7 @@ public function checkout(Request $request)
                     'quantity' => $item['quantity'],
                     'price' => $item['price'],
                     'subtotal' => $item['price'] * $item['quantity'],
+                    'size' => $item['size'],
                 ]);
             }
 

@@ -41,10 +41,79 @@ class CartController extends Controller
 
 
 
-    public function addToCart($id)
-{
+//     public function addToCart($id)
+// {
 
+//     $product = Product::findOrFail($id);
+
+//     if (!$product->is_in_stock) {
+//         return back()->with('error', 'Product is out of stock');
+//     }
+
+//     $cart = Session::get('cart', []);
+
+//     // Check if product already in session cart
+//     if (isset($cart[$id])) {
+//         if ($product->quantity > $cart[$id]['quantity']) {
+//             $cart[$id]['quantity']++;
+//         } else {
+//             return back()->with('error', 'Insufficient stock available');
+//         }
+//     } else {
+//         $cart[$id] = [
+//             'id' => $product->id,
+//             'name' => $product->name,
+//             'slug' => $product->slug,
+//             'price' => $product->sale_price ?? $product->regular_price,
+//             'image' => $product->thumbnail_image,
+//             'quantity' => 1
+//         ];
+//     }
+
+//     Session::put('cart', $cart);
+
+//      $customerId = Auth::guard('customer')->id();
+
+//     if ($customerId) {
+//         $userId =  $customerId;
+//         $cartItem = Cart::where('user_id', $userId)->where('product_id', $id)->first();
+
+//         if ($cartItem) {
+//             // Update quantity in DB
+//             $cartItem->quantity = $cart[$id]['quantity'];
+//             $cartItem->save();
+//         } else {
+
+//             // Insert new row
+//             Cart::create([
+//                 'user_id' => $userId,
+//                 'product_id' => $product->id,
+//                 'product_name' => $product->name,
+//                 'product_slug' => $product->slug,
+//                 'price' => $product->sale_price ?? $product->regular_price,
+//                 'image' => $product->thumbnail_image,
+//                 'sku' => $product->sku,
+//                 'quantity' => 1
+//             ]);
+//         }
+//     }
+
+//     return back()->with('success', 'Product added to cart successfully!');
+// }
+
+
+public function addToCart(Request $request, $id)
+{
+    //   dd($id);
     $product = Product::findOrFail($id);
+
+
+    // Validate size (if product has size selection)
+    $request->validate([
+        'size' => 'nullable|string|max:10'
+    ]);
+
+    $size = $request->input('size'); // from modal (optional)
 
     if (!$product->is_in_stock) {
         return back()->with('error', 'Product is out of stock');
@@ -52,39 +121,51 @@ class CartController extends Controller
 
     $cart = Session::get('cart', []);
 
-    // Check if product already in session cart
-    if (isset($cart[$id])) {
-        if ($product->quantity > $cart[$id]['quantity']) {
-            $cart[$id]['quantity']++;
+    // Use a unique key for product + size combo
+    $cartKey = $id . ($size ? '-' . $size : '');
+
+    // If already in cart (same size)
+    if (isset($cart[$cartKey])) {
+        if ($product->quantity > $cart[$cartKey]['quantity']) {
+            $cart[$cartKey]['quantity']++;
         } else {
             return back()->with('error', 'Insufficient stock available');
         }
     } else {
-        $cart[$id] = [
+        $cart[$cartKey] = [
             'id' => $product->id,
             'name' => $product->name,
             'slug' => $product->slug,
             'price' => $product->sale_price ?? $product->regular_price,
             'image' => $product->thumbnail_image,
-            'quantity' => 1
+            'quantity' => 1,
+            'size' => $size, // ✅ new field
         ];
     }
 
     Session::put('cart', $cart);
 
-     $customerId = Auth::guard('customer')->id();
+    $customerId = Auth::guard('customer')->id();
 
     if ($customerId) {
-        $userId =  $customerId;
-        $cartItem = Cart::where('user_id', $userId)->where('product_id', $id)->first();
+        $userId = $customerId;
+
+        // Find if same product & size exist for same user
+        $cartItem = Cart::where('user_id', $userId)
+            ->where('product_id', $id)
+            ->where('size', $size) // ✅ added
+            ->first();
 
         if ($cartItem) {
             // Update quantity in DB
-            $cartItem->quantity = $cart[$id]['quantity'];
-            $cartItem->save();
+            if ($product->quantity > $cartItem->quantity) {
+                $cartItem->quantity++;
+                $cartItem->save();
+            } else {
+                return back()->with('error', 'Insufficient stock available');
+            }
         } else {
 
-            // Insert new row
             Cart::create([
                 'user_id' => $userId,
                 'product_id' => $product->id,
@@ -93,15 +174,14 @@ class CartController extends Controller
                 'price' => $product->sale_price ?? $product->regular_price,
                 'image' => $product->thumbnail_image,
                 'sku' => $product->sku,
-                'quantity' => 1
+                'quantity' => 1,
+                'size' => $size, // ✅ store size in DB
             ]);
         }
     }
 
     return back()->with('success', 'Product added to cart successfully!');
 }
-
-
 
 
 
