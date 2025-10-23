@@ -75,7 +75,7 @@
     position: absolute;
     top: -8px;
     right: -8px;
-    background: var(--text-dark);
+    background: #dc3545;
     color: var(--white);
     border-radius: 50%;
     width: 18px;
@@ -85,6 +85,90 @@
     align-items: center;
     justify-content: center;
     font-weight: 600;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+  }
+
+  .cart-badge.has-items {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .wishlist-badge {
+    background: #e91e63 !important;
+  }
+
+  .dropdown {
+    position: relative;
+  }
+
+  .dropdown-menu {
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    padding: 0.5rem 0;
+    min-width: 200px;
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 1000;
+    background-color: #fff;
+    margin-top: 0.5rem;
+  }
+
+  .dropdown-menu.show {
+    display: block;
+    animation: fadeInDown 0.3s ease;
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .dropdown-item {
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .dropdown-item:hover {
+    background: var(--secondary-color);
+    color: white;
+  }
+
+  .dropdown-item-text {
+    font-weight: 600;
+    color: var(--text-dark);
+    padding: 0.5rem 1rem;
+  }
+
+  .dropdown button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text-dark);
+    transition: color 0.3s ease;
+  }
+
+  .dropdown button:hover {
+    color: var(--secondary-color);
+  }
+
+  .dropdown button:focus {
+    box-shadow: none;
+    outline: none;
+  }
+
+  .dropdown-toggle::after {
+    display: none;
   }
 
   .mobile-menu-toggle {
@@ -107,6 +191,16 @@
 
     .logo-elegant {
       font-size: 1.5rem;
+    }
+
+    .dropdown-menu {
+      right: auto;
+      left: 0;
+      min-width: 180px;
+    }
+
+    .header-tools {
+      gap: 0.5rem;
     }
   }
 .logo__image{
@@ -218,7 +312,7 @@
       <nav class="nav-elegant d-none d-md-flex">
         <a href="{{url('/')}}">Home</a>
         <a href="{{url('shop')}}">Shop All</a>
-        <a href="#">Occasion Wear</a>
+        {{-- <a href="#">Collections</a> --}}
         <a href="{{url('/about')}}">About</a>
         <a href="{{url('/contact')}}">Contact</a>
       </nav>
@@ -233,25 +327,53 @@
         </a>
 
         <!-- User Account -->
-        <a href="{{url('/login')}}" title="Account">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-            <use href="#icon_user" />
-          </svg>
-        </a>
+        @auth('customer')
+          <div class="dropdown">
+            <button class="btn btn-link dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Account">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <use href="#icon_user" />
+              </svg>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+              <li><span class="dropdown-item-text">Hello, {{ Auth::guard('customer')->user()->name }}!</span></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{{route('user-profile')}}"><i class="fa fa-user me-2"></i>My Profile</a></li>
+              <li><a class="dropdown-item" href="{{route('Orders')}}"><i class="fa fa-shopping-bag me-2"></i>My Orders</a></li>
+              <li><a class="dropdown-item" href="{{route('shippingAddress')}}"><i class="fa fa-map-marker me-2"></i>My Addresses</a></li>
+              <li><a class="dropdown-item" href="{{route('wishlist')}}"><i class="fa fa-heart me-2"></i>Wishlist</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form method="POST" action="{{ route('customer.logout') }}" class="d-inline">
+                  @csrf
+                  <button type="submit" class="dropdown-item">
+                    <i class="fa fa-sign-out me-2"></i>Logout
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        @else
+          <a href="{{ route('customer.login') }}" title="Login">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+              <use href="#icon_user" />
+            </svg>
+          </a>
+        @endauth
 
         <!-- Wishlist -->
-        <a href="#" title="Wishlist">
+        <a href="{{route('wishlist')}}" class="position-relative" title="Wishlist">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
             <use href="#icon_heart" />
           </svg>
+          <span class="cart-badge wishlist-badge @if(getWishlistCount() > 0) has-items @endif">{{getWishlistCount()}}</span>
         </a>
 
         <!-- Shopping Cart -->
-        <a href="#" class="position-relative" title="Shopping Cart">
+        <a href="{{route('cart')}}" class="position-relative" title="Shopping Cart">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
             <use href="#icon_cart" />
           </svg>
-          <span class="cart-badge">0</span>
+          <span class="cart-badge @if(getCartCount() > 0) has-items @endif">{{getCartCount()}}</span>
         </a>
 
         <!-- Mobile Menu Toggle -->
@@ -352,6 +474,7 @@
 </style>
 
 <script>
+// Search modal functionality (moved to header for immediate availability)
 document.addEventListener('DOMContentLoaded', function() {
   const searchToggle = document.querySelector('.search-toggle');
   const searchModal = document.getElementById('searchModal');

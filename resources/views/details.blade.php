@@ -21,6 +21,17 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <main class="pt-90">
+
+        <!-- Success/Error Messages -->
+    @if(session('success'))
+      <div class="container">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          {{ session('success') }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      </div>
+    @endif
+
     <div class="mb-md-1 pb-md-3"></div>
     <section class="product-single container">
       <div class="row">
@@ -111,11 +122,23 @@
                 <use href="#icon_star" />
               </svg>
             </div>
-            <span class="reviews-note text-lowercase text-secondary ms-1">8k+ reviews</span>
+            {{-- <span class="reviews-note text-lowercase text-secondary ms-1">1k+ reviews</span> --}}
           </div>
-          <div class="product-single__price">
-            <span class="current-price">₹ {{$data->price}}</span>
-          </div>
+        <div class="product-single__price">
+            @if(!empty($data->sale_price) && $data->sale_price < $data->regular_price)
+                <span class="regular-price line-through text-gray-500 mr-2">
+                 <del>   ₹ {{ number_format($data->regular_price) }} </del>
+                </span>
+                <span class="current-price text-red-600 font-bold">
+                    ₹ {{ number_format($data->sale_price) }}
+                </span>
+            @else
+                <span class="current-price font-bold">
+                    ₹ {{ number_format($data->regular_price) }}
+                </span>
+            @endif
+        </div>
+
           <div class="product-single__short-desc">
             <p>{{$data->description}}</p>
           </div>
@@ -126,15 +149,50 @@
                 <div class="qty-control__reduce">-</div>
                 <div class="qty-control__increase">+</div>
               </div><!-- .qty-control -->
-              <button type="submit" class="btn btn-primary btn-addtocart js-open-aside" data-aside="cartDrawer">Add to
-                Cart</button>
+              {{-- <button type="submit" class="btn btn-primary btn-addtocart js-open-aside" data-aside="cartDrawer">Add to
+                Cart</button> --}}
+
+
+                {{-- <a href="{{route('add-to-cart', $data->id)}}"
+                  class="btn btn-primary btn-addtocart @if(isInCart($data->id)) btn-success @endif"
+                  title="@if(isInCart($data->id)) Add More @else Add To Cart @endif">
+                  @if(isInCart($data->id))
+                    Add More
+                  @else
+                    Add To Cart
+                  @endif
+                </a> --}}
+
+              <a href="javascript:void(0)"
+                class="btn btn-primary add-to-cart-btn @if(isInCart($data->id)) btn-success @endif"
+                data-product-id="{{ $data->id }}"
+                title="@if(isInCart($data->id)) Add More @else Add To Cart @endif">
+                @if(isInCart($data->id))
+                    Add More
+                @else
+                    Add To Cart
+                @endif
+                </a>
+
+
             </div>
           </form>
           <div class="product-single__addtolinks">
-            <a href="#" class="menu-link menu-link_us-s add-to-wishlist"><svg width="16" height="16" viewBox="0 0 20 20"
+
+            {{-- <a href="#" class="menu-link menu-link_us-s add-to-wishlist"><svg width="16" height="16" viewBox="0 0 20 20"
                 fill="none" xmlns="http://www.w3.org/2000/svg">
                 <use href="#icon_heart" />
-              </svg><span>Add to Wishlist</span></a>
+              </svg><span>Add to Wishlist</span></a> --}}
+
+   <a class="menu-link menu-link_us-s" href="@if(isInWishlist($data->id)) {{ route('remove-from-wishlist', $data->id) }} @else {{ route('add-to-wishlist', $data->id) }} @endif"
+                   class="pc__btn-wl position-absolute top-0 end-0 bg-transparent border-0 wishlist-toggle"
+                   title="@if(isInWishlist($data->id)) Remove from Wishlist @else Add To Wishlist @endif"
+                   data-product-id="{{ $data->id }}">
+                  <i class="fa @if(isInWishlist($data->id)) fa-heart text-danger @else fa-heart-o @endif" style="font-size: 18px;"></i>Add to Wishlist
+                </a>
+
+
+
             <share-button class="share-button">
               <button class="menu-link menu-link_us-s to-share border-0 bg-transparent d-flex align-items-center">
                 <svg width="16" height="19" viewBox="0 0 16 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -430,22 +488,46 @@
                $firstImage = $images[0] ?? $product->image;   ?>
             <div class="swiper-slide product-card">
               <div class="pc__img-wrapper">
-                <a href="details.html">
+                <a href="{{route('product-details', $product->slug )}}">
                   <img loading="lazy" src="{{url('public/assets/images/products/'. $firstImage )}}" width="330" height="400"
                     alt="Cropped Faux leather Jacket" class="pc__img">
                   <img loading="lazy" src="{{url('public/assets/images/products/'. $firstImage )}}" width="330" height="400"
                     alt="Cropped Faux leather Jacket" class="pc__img pc__img-second">
                 </a>
-                <button
-                  class="pc__atc btn anim_appear-bottom btn position-absolute border-0 text-uppercase fw-medium js-add-cart js-open-aside"
-                  data-aside="cartDrawer" title="Add To Cart">Add To Cart</button>
+
+                {{-- <a href="{{route('add-to-cart', $product->id)}}"
+                  class="pc__atc btn anim_appear-bottom btn position-absolute border-0 text-uppercase fw-medium @if(isInCart($product->id)) btn-success @endif"
+                  title="@if(isInCart($product->id)) Add More @else Add To Cart @endif">
+                  @if(isInCart($product->id))
+                    Add More
+                  @else
+                    Add To Cart
+                  @endif
+                </a> --}}
+
+
+              <a href="javascript:void(0)"
+                class="pc__atc btn anim_appear-bottom btn position-absolute border-0 text-uppercase fw-medium add-to-cart-btn @if(isInCart($data->id)) btn-success @endif"
+                data-product-id="{{ $product->id }}"
+                title="@if(isInCart($product->id)) Add More @else Add To Cart @endif">
+                @if(isInCart($product->id))
+                    Add More
+                @else
+                    Add To Cart
+                @endif
+                </a>
+
+
+
+
+
               </div>
 
               <div class="pc__info position-relative">
                 <p class="pc__category">Dresses</p>
                 <h6 class="pc__title"><a href="details.html">{{$product->name}}</a></h6>
                 <div class="product-card__price d-flex">
-                  <span class="money price">₹ {{$product->price}}</span>
+                  <span class="money price">₹ {{$product->sale_price}}</span>
                 </div>
 
                 <button class="pc__btn-wl position-absolute top-0 end-0 bg-transparent border-0 js-add-wishlist"
@@ -481,19 +563,131 @@
     </section><!-- /.products-carousel container -->
   </main>
 
+
+  <div class="modal fade" id="sizeSelectModal" tabindex="-1" aria-labelledby="sizeSelectModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" id="sizeSelectModalLabel">Select Size</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="sizeForm">
+          <input type="hidden" name="product_id" id="selectedProductId">
+
+          <div class="sizes d-flex flex-wrap gap-2">
+            <label><input type="radio" name="size" value="S" required> S</label>
+            <label><input type="radio" name="size" value="M"> M</label>
+            <label><input type="radio" name="size" value="L"> L</label>
+            <label><input type="radio" name="size" value="XL"> XL</label>
+            <label><input type="radio" name="size" value="XXL"> XXL</label>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" id="confirmAddToCart" class="btn btn-primary">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
   <hr class="mt-5 text-secondary" />
 
 
   <div id="scrollTop" class="visually-hidden end-0"></div>
   <div class="page-overlay"></div>
 
-  <script src="assets/js/plugins/jquery.min.js"></script>
+  {{-- <script src="assets/js/plugins/jquery.min.js"></script>
   <script src="assets/js/plugins/bootstrap.bundle.min.js"></script>
   <script src="assets/js/plugins/bootstrap-slider.min.js"></script>
   <script src="assets/js/plugins/swiper.min.js"></script>
   <script src="assets/js/plugins/countdown.js"></script>
-  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/theme.js"></script> --}}
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 
+<script>
+
+
+$(document).ready(function () {
+    let selectedProductId = null;
+
+    // 🟢 When user clicks "Add to Cart"
+    $('.add-to-cart-btn').on('click', function () {
+        selectedProductId = $(this).data('product-id');
+
+        $('#selectedProductId').val(selectedProductId);
+         const productId = $('#selectedProductId').val();
+
+        $('#sizeSelectModal').modal('show');
+    });
+
+    // 🟢 When user confirms size and clicks "Add to Cart"
+    // $('#confirmAddToCart').on('click', function () {
+    //     const size = $('input[name="size"]:checked').val();
+
+    //     if (!size) {
+    //         alert('Please select a size.');
+    //         return;
+    //     }
+
+    //     const productId = $('#selectedProductId').val();
+    //     alert(productId)
+
+    //     // Send AJAX to add product with selected size
+
+
+    //         $.ajax({
+    //         url: `/add-to-cart/${productId}`,
+    //         method: "POST",
+    //         data: {
+    //             _token: "{{ csrf_token() }}",
+    //             size: size
+    //         },
+    //         success: function (response) {
+    //             $('#sizeSelectModal').modal('hide');
+    //             alert('Product added to cart successfully!');
+    //             location.reload();
+    //         }
+    //     });
+    // });
+
+
+
+$(document).on('click', '#confirmAddToCart', function() {
+    const productId = $('#selectedProductId').val();
+    const size = $('input[name="size"]:checked').val();
+
+            if (!size) {
+                alert('Please select a size.');
+                return;
+            }
+
+    $.ajax({
+        url: "{{ route('add-to-cart', ['id' => ':id']) }}".replace(':id', productId),
+        method: "POST",
+        data: {
+            _token: "{{ csrf_token() }}",
+            size: size
+        },
+        success: function(response) {
+            $('#sizeSelectModal').modal('hide');
+            alert('Product added to cart successfully!');
+            location.reload();
+        },
+        error: function(xhr) {
+            alert(xhr.responseJSON?.message || 'Something went wrong.');
+        }
+    });
+});
+
+});
+
+
+</script>
 
   @endsection

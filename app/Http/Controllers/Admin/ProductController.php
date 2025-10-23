@@ -12,7 +12,7 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $products = Product::withTrashed()->orderBy('created_at', 'desc')->paginate(15);
+        $products = Product::withTrashed()->orderBy('created_at', 'desc')->where('deleted_at' , null)->where('status' , 1)->paginate(10);
 
         return view('admin.products', compact('products'));
     }
@@ -45,9 +45,16 @@ public function store(Request $request)
         'thumbnail_status' => 'required|in:show,hide',
         'category_id' => 'nullable|integer',
         'brand_id' => 'nullable|integer',
+
+        // ✅ validate sizes (array, min 1 required)
+        'sizes' => 'required|array|min:1',
+        'sizes.*' => 'string|in:s,m,xl,d-xl',
     ]);
 
-    $data = $request->except(['image']); // note: form field is `image[]`
+    $data = $request->except(['image']);
+
+    // ✅ Store sizes as JSON
+    $data['sizes'] = json_encode($request->sizes);
 
     // Handle multiple product images
     $imageNames = [];
@@ -58,7 +65,7 @@ public function store(Request $request)
             $imageNames[] = $imageName;
         }
     }
-    $data['image'] = json_encode($imageNames); // 👈 match DB column name (`image`)
+    $data['image'] = json_encode($imageNames);
 
     // Handle thumbnail image upload
     if ($request->hasFile('thumbnail_image')) {
@@ -79,18 +86,31 @@ public function store(Request $request)
 }
 
 
+
     public function show(Product $product)
     {
         return view('admin.product-details', compact('product'));
     }
 
-    public function edit(Product $product)
+    public function editProduct(Request $request ,Product $product)
     {
-        return view('admin.edit-product', compact('product'));
+        $data = $request->all();
+        $id = base64_decode($data['id']) ;
+        $product = Product::where('id' , $id)->first();
+        return view('admin.editproduct', compact('product'));
+    }
+
+       public function deleteProduct(Request $request )
+    {
+         $data = $request->all();
+        $id = base64_decode($data['id']);
+        $product = Product::where('id' , $id)->delete();
+        return redirect()->route('admin.products.index')->with('success', 'Product deleted successfully!');
     }
 
     public function update(Request $request, Product $product)
     {
+        // dd($request->all());
         $request->validate([
             'name' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:products,slug,' . $product->id,
@@ -98,7 +118,7 @@ public function store(Request $request)
             'short_description' => 'required|string|max:500',
             'regular_price' => 'required|numeric|min:0',
             'sale_price' => 'nullable|numeric|min:0',
-            'sku' => 'required|string|max:255|unique:products,sku,' . $product->id,
+            'sku' => 'required|string|max:255|unique:products,sku,',
             'quantity' => 'required|integer|min:0',
             'stock_status' => 'required|in:instock,outofstock',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
@@ -140,14 +160,10 @@ public function store(Request $request)
 
         $product->update($data);
 
-        return redirect()->route('admin.products')->with('success', 'Product updated successfully!');
+        return redirect()->route('admin.products.index')->with('success', 'Product updated successfully!');
     }
 
-    public function destroy(Product $product)
-    {
-        $product->delete();
-        return redirect()->route('admin.products')->with('success', 'Product deleted successfully!');
-    }
+
 
     public function restore($id)
     {

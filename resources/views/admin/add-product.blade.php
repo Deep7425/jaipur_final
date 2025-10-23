@@ -5,6 +5,8 @@
 @section('description', 'Add new product to the Jaipur Jazbaa collection')
 
 @section('content')
+
+
 <div class="flex items-center flex-wrap justify-between gap20 mb-27">
     <h3>Add Product</h3>
     <ul class="breadcrumbs flex items-center flex-wrap justify-start gap10">
@@ -55,11 +57,13 @@
                 <div class="select">
                     <select class="" name="category_id" required>
                         <option value="">Choose category</option>
-                        <option value="1">Kurta Sets</option>
-                        <option value="2">Kaftans</option>
-                        <option value="3">Silk Velvets</option>
-                        <option value="4">Occasion Wear</option>
-                        <option value="5">Ready to Ship</option>
+                      @if(getCategory()->count() > 0)
+                      @foreach (getCategory() as $key => $value)
+                           <option value="{{$key+1}}">{{$value->name}}</option>
+                      @endforeach
+                      @endif
+
+
                     </select>
                 </div>
             </fieldset>
@@ -190,6 +194,21 @@
             <div class="text-tiny">Controls whether the thumbnail appears on the homepage</div>
         </fieldset>
 
+
+      <fieldset class="name">
+      <div class="body-title mb-10">Sizes <span class="tf-color-1">*</span></div>
+       <div class="select mb-10">
+          <select class="sizes-select" name="sizes[]" required multiple>
+            <option value="m">M</option>
+            <option value="s">S</option>
+            <option value="xl">XL</option>
+            <option value="d-xl">Double XL</option>
+        </select>
+    </div>
+    <div class="text-tiny">Controls whether the thumbnail appears on the homepage</div>
+</fieldset>
+
+
         <!-- Product Status -->
         <fieldset class="name">
             <div class="body-title mb-10">Product Status</div>
@@ -212,6 +231,23 @@
 @section('additional_js')
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<!-- jQuery (required for Select2) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Select2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+$(document).ready(function() {
+    $('.sizes-select').select2({
+        placeholder: "Select Sizes",
+        allowClear: true,
+        width: '100%' // Ensures it takes full width
+    });
+});
+</script>
 <script>
     $(function() {
         // Main image preview

@@ -32,7 +32,7 @@
 
 <!-- new-brand -->
 <div class="wg-box">
-    <form class="form-new-product form-style-1" action="{{url('/admin/brands')}}" method="POST"
+    <form class="form-new-product form-style-1" id="categoryForm" action="{{route('admin.brands.storeBrand')}}" method="POST"
         enctype="multipart/form-data">
         @csrf
         <fieldset class="name">
@@ -40,13 +40,13 @@
             <input class="flex-grow" type="text" placeholder="Brand name" name="name"
                 tabindex="0" value="{{old('name')}}" aria-required="true" required="">
         </fieldset>
-        
+
         <fieldset class="name">
             <div class="body-title">Brand Slug <span class="tf-color-1">*</span></div>
             <input class="flex-grow" type="text" placeholder="Brand Slug" name="slug"
                 tabindex="0" value="{{old('slug')}}" aria-required="true" required="">
         </fieldset>
-        
+
         <fieldset>
             <div class="body-title">Upload images <span class="tf-color-1">*</span></div>
             <div class="upload-image flex-grow">
@@ -75,16 +75,50 @@
 @endsection
 
 @section('additional_js')
+
+
 <script>
-    $(function() {
-        $("#myFile").on("change", function(e) {
-            const photoInp = $("#myFile");
-            const [file] = this.files;
-            if (file) {
-                $("#imgpreview img").attr('src', URL.createObjectURL(file));
-                $("#imgpreview").show();
+$(document).ready(function() {
+    $('#categoryForm').on('submit', function(e) {
+        e.preventDefault();
+
+        let formData = new FormData(this);
+
+        $.ajax({
+            url: "{{ route('admin.brands.storeBrand') }}",
+            type: "POST",
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function(res) {
+                if (res.success) {
+                    alert(res.message);
+                    $('#categoryForm')[0].reset();
+                    $("#imgpreview").hide();
+                }
+            },
+            error: function(xhr) {
+                let errors = xhr.responseJSON.errors;
+                if (errors) {
+                    let errorMessage = '';
+                    $.each(errors, function(key, value) {
+                        errorMessage += value[0] + '\n';
+                    });
+                    alert(errorMessage);
+                }
             }
         });
     });
+
+    // Preview image
+    $("#myFile").on("change", function(e) {
+        const [file] = this.files;
+        if (file) {
+            $("#imgpreview img").attr('src', URL.createObjectURL(file));
+            $("#imgpreview").show();
+        }
+    });
+});
 </script>
+
 @endsection

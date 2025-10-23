@@ -19,6 +19,7 @@ class Product extends Model
         'regular_price',
         'sale_price',
         'sku',
+        'sizes',
         'quantity',
         'stock_status',
         'image',

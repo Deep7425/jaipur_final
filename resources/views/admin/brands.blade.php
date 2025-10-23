@@ -54,7 +54,7 @@
                     <td>1</td>
                     <td class="pname">
                         <div class="image">
-                            <img src="{{url('assets/admin/images/brand/jaipur-jazbaa.jpg')}}" alt="" class="image">
+                            <img src="{{url('public/assets/admin/images/brand/jaipur-jazbaa.jpg')}}" alt="" class="image">
                         </div>
                         <div class="name">
                             <a href="#" class="body-title-2">Jaipur Jazbaa</a>
@@ -64,21 +64,21 @@
                     <td>25</td>
                     <td>
                         <div class="list-icon-function">
-                            <a href="{{url('/admin/brands/1')}}">
+                            {{-- <a href="{{url('/admin/brands/1')}}">
                                 <div class="item eye">
                                     <i class="icon-eye"></i>
                                 </div>
-                            </a>
+                            </a> --}}
                             <a href="{{url('/admin/brands/1/edit')}}">
                                 <div class="item edit">
                                     <i class="icon-edit-3"></i>
                                 </div>
                             </a>
-                            <form action="{{url('/admin/brands/1')}}" method="POST" style="display: inline;">
+                         <form action="{{url('/admin/brands/1')}}" method="POST" style="display: inline;">
                                 @csrf
                                 @method('DELETE')
                                 <div class="item text-danger delete" onclick="this.closest('form').submit()">
-                                    <i class="icon-trash-2"></i>
+                                <i class="icon-trash-2"></i>
                                 </div>
                             </form>
                         </div>
